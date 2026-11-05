@@ -1867,6 +1867,27 @@ document.addEventListener('DOMContentLoaded', () => {
 // Project Data (updated with provided entries)
 const codingProjects = [
   {
+    title: 'Smart MCQ Solver',
+    year: 2026,
+    tags: ['Deep Learning', 'PyTorch', 'Hugging Face', 'NLP', 'Scikit-learn'],
+    description: 'Developed a deep learning-based Smart MCQ Solver for a Kaggle competition, predicting the top 3 most likely correct answers for multiple-choice questions. Compared a custom 1D CNN, a fine-tuned transformer, and a TF-IDF + Logistic Regression baseline, using cross-validation, hyperparameter tuning, and ensemble blending to optimize MAP@3.',
+    github: 'https://github.com/shark4real/dlgenai-t22026',
+    demo: '#',
+    thumbnail: './assests/smart-mcq.png',
+    image: './assests/smart-mcq.png',
+  },
+  {
+  title: 'Heavy Equipment Resale Price Prediction',
+  year: 2026,
+  tags: [
+    'Machine Learning','Python','LightGBM','Feature Engineering','Pandas','Scikit-learn'],
+  description: 'Built a machine learning pipeline to predict the resale prices of used industrial equipment from auction data. Performed exploratory data analysis, handled missing values and invalid data, and engineered features from equipment age, usage, transaction dates, and product descriptions. Compared Ridge Regression, Random Forest, and LightGBM, using leakage-safe target encoding, hyperparameter tuning, and 5-fold cross-validation to optimize RMSLE and generate final price predictions.',
+  github: 'https://github.com/shark4real/heavy-equipment-ml',
+  demo: '#',
+  thumbnail: './assests/heavy-equip.png',
+  image: './assests/heavy-equip.png',
+},
+  {
     title: 'Datanaut.ai',
     year: 2025,
     tags: ['Django','Supabase','Pandas','Seaborn','PostgreSQL'],
