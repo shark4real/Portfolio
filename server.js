@@ -16,9 +16,10 @@ const pageRoutes = {
   '/about': 'about.html',
   '/projects': 'projects.html',
   '/rag': 'rag.html',
+  '/services': 'services.html',
 };
 
-app.get(['/index.html', '/about.html', '/projects.html', '/rag.html'], (req, res) => {
+app.get(['/index.html', '/about.html', '/projects.html', '/rag.html', '/services.html'], (req, res) => {
   const cleanPath = req.path === '/index.html' ? '/' : req.path.replace(/\.html$/, '');
   res.redirect(301, cleanPath);
 });
@@ -106,7 +107,7 @@ function retrieveRelevantContext(query) {
     
     // Count keyword matches
     queryTerms.forEach(term => {
-      const matches = (chunkLower.match(new RegExp(term, 'g')) || []).length;
+      const matches = chunkLower.split(term).length - 1;
       score += matches;
     });
     

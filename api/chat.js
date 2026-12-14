@@ -44,7 +44,7 @@ function retrieveRelevantContext(query) {
     if (queryLower && chunkLower.includes(queryLower)) score += 10;
 
     for (const term of queryTerms) {
-      const matches = (chunkLower.match(new RegExp(term, 'g')) || []).length;
+      const matches = chunkLower.split(term).length - 1;
       score += matches;
     }
 
