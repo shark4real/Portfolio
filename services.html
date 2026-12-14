@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Freelance AI integration, data science, machine learning, and end-to-end website development by Sharik Hassan." />
+  <title>Services | Sharik Hassan</title>
+  <link rel="icon" href="assests/SH.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261214-services" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" as="script">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" as="script">
+</head>
+<body class="services-page">
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <h1>Loading</h1>
+      <div class="preloader-bar"><div class="preloader-progress" id="preloaderProgress"></div></div>
+      <p class="preloader-text" id="preloaderText">Loading assets... 0%</p>
+    </div>
+  </div>
+
+  <header class="ui-header">
+    <a href="/" class="logo ui-brand">
+      <span class="label-full">Sharik Hassan</span>
+      <span class="label-short">Sharik</span>
+    </a>
+    <nav class="ui-nav">
+      <a href="/projects"><span class="label-full">Personal Experiments</span><span class="label-short">Work</span></a>
+      <a href="/about">About</a>
+      <a href="/rag">Rag</a>
+    </nav>
+    <div class="ui-toggle" aria-hidden="true"><span class="ui-toggle-track"><span class="ui-toggle-thumb"></span></span></div>
+  </header>
+
+  <main>
+    <section class="services-section" aria-labelledby="servicesTitle">
+      <div class="services-shell">
+        <p class="services-kicker">Freelance services · Available for projects</p>
+        <h1 class="services-title" id="servicesTitle">Ideas into useful technology.</h1>
+        <p class="services-intro">I help businesses turn complex problems into practical digital products, from intelligent AI features and data solutions to complete websites built end to end.</p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01 / AI</span>
+            <h3>AI integration</h3>
+            <p>Bring AI into your product or workflow with LLM features, chat assistants, document processing, and task automation designed around real business needs.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02 / DATA</span>
+            <h3>Data science</h3>
+            <p>Turn raw data into clear answers through analysis, visualisation, reporting, and data applications that help teams make better decisions.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03 / ML</span>
+            <h3>Machine learning</h3>
+            <p>Build predictive models and machine learning pipelines for forecasting, classification, recommendations, and other focused use cases.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04 / WEB</span>
+            <h3>End-to-end websites</h3>
+            <p>Plan and build complete websites for businesses, including responsive front ends, back-end functionality, integrations, and deployment.</p>
+          </article>
+        </div>
+
+        <div class="services-contact" id="start-project">
+          <div>
+            <p class="services-kicker">Have a project in mind?</p>
+            <h2>Let’s build it.</h2>
+            <p class="services-contact-copy">Tell me a little about the business, the problem you want to solve, and what a successful outcome looks like. I’ll get back to you to discuss next steps.</p>
+          </div>
+          <form class="connect-form services-form" id="contactForm" data-sheet-url="https://script.google.com/macros/s/AKfycbzZ1w9QYz4t_byvdLCrQeGe7rbseOtfZnaKR6VA7lAr863DZpcjY118e6eEFLdORPmznw/exec">
+            <label class="connect-field"><span>Full name</span><input type="text" name="name" autocomplete="name" required /></label>
+            <label class="connect-field"><span>Email address</span><input type="email" name="email" autocomplete="email" required /></label>
+            <label class="connect-field"><span>What do you need?</span><input type="text" name="subject" placeholder="AI, data science, machine learning, website..." required /></label>
+            <label class="connect-field"><span>Project details</span><textarea name="message" rows="4" placeholder="Goals, timeline, or anything else I should know" required></textarea></label>
+            <button class="connect-submit" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+            <p id="contactStatus" class="contact-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ui-footer" aria-live="polite">
+    <button class="ui-footer-brand" id="footerBrand" type="button" aria-expanded="false" aria-controls="footerLinks">
+      <span class="footer-brand-text"><span class="footer-brand-primary">SH@2026</span><span class="footer-brand-alt">CONNECT</span></span>
+    </button>
+    <div class="ui-footer-links" id="footerLinks" role="menu" aria-label="Connect links">
+      <a href="https://www.linkedin.com/in/sharik-hassan" target="_blank" rel="noopener noreferrer" role="menuitem">LinkedIn</a>
+      <a href="https://www.instagram.com/llsharikll" target="_blank" rel="noopener noreferrer" role="menuitem">Instagram</a>
+      <a href="https://github.com/shark4real" target="_blank" rel="noopener noreferrer" role="menuitem">GitHub</a>
+      <a href="mailto:sharik.hassan.ai@gmail.com" class="about-copy-email" data-copy="sharik.hassan.ai@gmail.com" data-tooltip="Copy URL" role="menuitem">sharik.hassan.ai@gmail.com</a>
+    </div>
+    <span class="ui-footer-clock" id="footerClock"></span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>window.assetsLoaded = { scripts: false }; window.preloadedAssets = {};</script>
+  <script src="main.js?v=20261214-services"></script>
+</body>
+</html>
