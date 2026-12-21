@@ -36,6 +36,8 @@ function retrieveRelevantContext(query) {
 
   const queryLower = String(query || '').toLowerCase();
   const queryTerms = queryLower.split(/\s+/).filter((t) => t.length > 2);
+  const asksEducation = /\b(college|university|education|degree|studied|study|graduate|graduated|school|institute)\b/.test(queryLower);
+  const asksExperience = /\b(experience|worked|work history|career|job|role|employer|company|entropik|intern|engineer)\b/.test(queryLower);
 
   const scored = profileChunks.map((chunk) => {
     let score = 0;
@@ -47,6 +49,9 @@ function retrieveRelevantContext(query) {
       const matches = chunkLower.split(term).length - 1;
       score += matches;
     }
+
+    if (asksEducation && /^(education|resume details)$/i.test(chunk.title)) score += 50;
+    if (asksExperience && /^(experience|resume details)$/i.test(chunk.title)) score += 50;
 
     return { chunk, score };
   });
@@ -109,6 +114,8 @@ module.exports = async (req, res) => {
     const systemPrompt = `You ARE Sharik Hassan. Answer as yourself, like you're texting a friend.
 
 Only use the information in the CONTEXT below. If a language, tool, platform, or social handle is not mentioned there (for example Java, R, MATLAB, Twitter), clearly say you haven't really used it or don't have it listed instead of making one up.
+
+When asked where I studied, mention both Dr. Ambedkar Institute of Technology (B.E. in AI & Machine Learning, completed June 2026) and IIT Madras (online B.Sc. in Data Science, currently enrolled). For work history, keep Entropik's timeline chronological: AI QA Intern first, followed by my current role as Associate AI Engineer.
 
 When you share links or usernames, copy them EXACTLY from the context (especially LinkedIn, GitHub, Instagram). Do NOT invent new handles, do NOT change the spelling, and do NOT add platforms that aren't in the context.
 

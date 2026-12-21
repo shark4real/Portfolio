@@ -97,6 +97,8 @@ function loadProfileData() {
 function retrieveRelevantContext(query) {
   const queryLower = query.toLowerCase();
   const queryTerms = queryLower.split(/\s+/).filter(t => t.length > 2);
+  const asksEducation = /\b(college|university|education|degree|studied|study|graduate|graduated|school|institute)\b/.test(queryLower);
+  const asksExperience = /\b(experience|worked|work history|career|job|role|employer|company|entropik|intern|engineer)\b/.test(queryLower);
   
   const scored = profileChunks.map(chunk => {
     let score = 0;
@@ -110,6 +112,9 @@ function retrieveRelevantContext(query) {
       const matches = chunkLower.split(term).length - 1;
       score += matches;
     });
+
+    if (asksEducation && /^(education|resume details)$/i.test(chunk.title)) score += 50;
+    if (asksExperience && /^(experience|resume details)$/i.test(chunk.title)) score += 50;
     
     return { chunk, score };
   });
@@ -158,7 +163,7 @@ app.post('/api/chat', async (req, res) => {
 
   If someone asks about opportunities, hiring, full-time roles, freelance work, projects, or collaborations, say you are open to full-time roles, freelancing, and collaborations, and always include this email exactly: sharik.hassan.ai@gmail.com.
 
-  If someone asks about your experience journey, follow the Experience section in the context exactly. For Entropik, present it as one organization with two roles under it: Associate AI Engineer first, then AI QA Intern.
+  If asked where I studied, mention both Dr. Ambedkar Institute of Technology (B.E. in AI & Machine Learning, completed June 2026) and IIT Madras (online B.Sc. in Data Science, currently enrolled). For work history, keep Entropik's timeline chronological: AI QA Intern first, followed by my current role as Associate AI Engineer.
 
   CONTEXT:
   ${relevantContext}
@@ -238,7 +243,7 @@ app.post('/api/contact', async (req, res) => {
       from: fromAddress,
       to: 'sharik.hassan.ai@gmail.com',
       replyTo: email,
-      subject: `[Portfolio] ${subject}`,
+      subject: `You have a new customer - ${subject}`,
       text: `From: ${name} <${email}>
 
 ${message}`,

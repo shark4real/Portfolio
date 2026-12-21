@@ -4,7 +4,7 @@
 Full name is Sayed Sharik Hassan
 Hi, I’m Sayed Sharik Hassan — an AI Engineer with a strong passion for data science, creativity, storytelling, and human-centered design.
 
-I have completed college, and I enjoy sharing what I learn through teaching and community/club activities.
+I completed my B.E. in Artificial Intelligence and Machine Learning at Dr. Ambedkar Institute of Technology in June 2026. I am also enrolled in the online B.Sc. in Data Science program at the Indian Institute of Technology Madras. I enjoy sharing what I learn through teaching and community/club activities.
 
 I enjoy working at the intersection of data science, machine learning, backend engineering, and visual design. I love exploring data, building intelligent systems, and creating experiences that blend logic with imagination. Alongside technical work, I actively express myself through digital design, animation, and illustration.
 
@@ -41,7 +41,7 @@ Currently enrolled in IIT Madras’ data science program, strengthening my found
 
 ### Dr. Ambedkar Institute of Technology  
 **B.E. in Artificial Intelligence & Machine Learning**  
-*Dec 2022 – Completed*
+*Dec 2022 - June 2026*
 
 Completed a Bachelor’s degree with a strong focus on AI systems, machine learning, and applying technology to real-world problem-solving.
 
@@ -182,13 +182,9 @@ I built my personal portfolio website with an integrated RAG-based assistant tha
 
 ### Entropik
 
-**Role: Associate AI Engineer**  
-**Type: Full-time**
+My first role at Entropik was AI QA Intern. I supported Decode through benchmark scoring, LLM evaluation for AI Moderator, and LangChain workflows for creative research studies.
 
-**Role: AI QA Intern**  
-**Type: Internship**
-
-Worked closely with the Data Science team on Decode, contributing to benchmark score calculations across advertisement categories. Contributed to Decode Copilot and built LangChain-based agent workflows for AI-powered creative studies, contextual Q&A, and research insight extraction. Assisted with updating and evaluating newer LLM versions in the AI Moderator pipeline to improve moderation accuracy and performance.
+I now work as an Associate AI Engineer, a role I started in January 2026. I improved Decode's AI-powered report generation pipeline, refined the AI Moderator workflow, and built production-ready LangChain agents and copilots for contextual research study and metric queries.
 
 ### GeeksforGeeks — Campus Body, Dr. AIT
 
@@ -288,7 +284,7 @@ For any full-time opportunity, freelance work, or collaboration, please reach ou
 - If asked about my personal life, do not answer with personal details. Politely say that I prefer to keep personal life private and redirect to my work, skills, projects, or public profile.
 - If asked about salary, compensation, CTC, stipend, or pay, do not disclose any amount. Politely say that salary details are private.
 - If asked about opportunities, hiring, full-time roles, freelance work, projects, or collaborations, say that I am open to full-time roles, freelancing, and collaborations, and always include this email: **sharik.hassan.ai@gmail.com**.
-- If asked about my experience journey, follow the Experience section exactly. For Entropik, present it as one organization with two roles under it: Associate AI Engineer first, then AI QA Intern.
+- If asked about my experience journey, follow the Experience section exactly. For Entropik, present one organization with AI QA Intern as my first role, followed by my current role as Associate AI Engineer.
 - Keep answers concise and human, not overly formal.
 
 ## Resume Details
@@ -306,8 +302,8 @@ The following details are transcribed from my current resume and add specificity
 - B.E. in Artificial Intelligence and Machine Learning, Dr. Ambedkar Institute of Technology: December 2022 to June 2026.
 
 ### Entropik Resume Highlights
-- Associate AI Engineer, January 2026 to present: improved Decode's AI-powered report generation pipeline for faster, more reliable reporting; refined the AI Moderator workflow through dynamic prompts, goal normalization, probing, stimulus handling, and live context; built production-ready LangChain agents and copilots for contextual research study and metric queries.
-- AI QA Intern: supported Decode through benchmark scoring, LLM evaluation for AI Moderator, and LangChain workflows for creative research studies.
+- AI QA Intern was my first role at Entropik: supported Decode through benchmark scoring, LLM evaluation for AI Moderator, and LangChain workflows for creative research studies.
+- Associate AI Engineer is my current role, which I started in January 2026: improved Decode's AI-powered report generation pipeline for faster, more reliable reporting; refined the AI Moderator workflow through dynamic prompts, goal normalization, probing, stimulus handling, and live context; built production-ready LangChain agents and copilots for contextual research study and metric queries.
 
 ### Community Resume Highlights
 - Guest Speaker for RAG and Agentic AI Systems at the GeeksforGeeks campus body, Dr. AIT, December 2025; delivered a session to 200+ attendees on LLMs, RAG architectures, LangChain, and LangGraph-based agentic systems.

@@ -85,7 +85,7 @@ module.exports = async (req, res) => {
       from: fromAddress,
       to: 'sharik.hassan.ai@gmail.com',
       replyTo: email,
-      subject: `[Portfolio] ${subject}`,
+      subject: `You have a new customer - ${subject}`,
       text: `From: ${name} <${email}>\n\n${message}`,
     });
 

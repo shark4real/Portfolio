@@ -1192,13 +1192,13 @@ const ABOUT_CONTENT = {
     {
       school: 'Indian Institute of Technology, Madras',
       degree: 'BSc in Data Science',
-      date: 'Sept, 2022 - Present',
+      date: 'Sept, 2022 - Sept 2026',
       description: '',
     },
     {
       school: 'Dr. Ambedkar Institute Of Technology',
       degree: 'B.E in AI & Machine Learning',
-      date: 'Dec, 2022 - Present',
+      date: 'Dec, 2022 - June, 2026',
       description: '',
     },
   ],
@@ -1208,13 +1208,13 @@ const ABOUT_CONTENT = {
       roles: [
         {
           title: 'Associate AI Engineer',
-          type: 'Full-time',
-          description: '',
+          type: 'Full-time · Current',
+          description: 'Current role at Entropik, started in January 2026. Improved Decode report generation, refined the AI Moderator workflow, and built production-ready LangChain agents and copilots for research and metric queries.',
         },
         {
           title: 'AI QA Intern',
           type: 'Internship',
-          description: 'Worked closely with the Data Science team on Decode, contributing to benchmark score calculations across advertisement categories. Contributed to Decode Copilot and built LangChain-based agent workflows for AI-powered creative studies, contextual Q&A, and research insight extraction. Assisted with updating and evaluating newer LLM versions in the AI Moderator pipeline to improve moderation accuracy and performance.',
+          description: 'First role at Entropik. Supported Decode through benchmark scoring, LLM evaluation for AI Moderator, and LangChain workflows for creative research studies.',
         },
       ],
     },
@@ -3482,7 +3482,9 @@ function initChatBot() {
 
     socials: `# Where to find me\n\n- **Email:** sharik.hassan.ai@gmail.com\n- **LinkedIn:** https://www.linkedin.com/in/sharik-hassan\n- **GitHub:** https://github.com/shark4real\n- **Instagram:** https://www.instagram.com/llsharikll`,
 
-    projects: `# A quick tour of my projects\n\n- **Smart MCQ Solver (2026):** NLP multiple-choice prediction with a 1D CNN, fine-tuned DeBERTa-v3, and TF-IDF + Logistic Regression. GroupKFold validation and probability blending reached 0.682 MAP@3 out-of-fold and 0.75 on the Kaggle leaderboard; experiments tracked with Weights & Biases and deployed on Hugging Face.\n- **Heavy Equipment Resale Price Prediction (2026):** an end-to-end ML pipeline on 138K+ auction records. Compared Ridge, Random Forest, and LightGBM with leakage-safe preprocessing and five-fold cross-validation; LightGBM reached 0.1978 validation RMSLE.\n- **Datanaut.ai (2025):** conversational dataset analytics with natural-language-to-SQL, insights, summaries, and charts, built with Django, Pandas, Supabase, PostgreSQL, and Groq.\n- **Genly.ai (2025):** a Django email automation app with Google OAuth, Gmail API integration, customizable tones, bulk sending, CSV personalization, and attachments.\n- **Retail Order Data Analysis (2023):** retail data cleaning, EDA, KPI and trend analysis, and dashboards using Python, Pandas, PostgreSQL, and Tableau.\n- **TDS LLM Automation Agent (2023):** an IIT Madras course project turning plain-English instructions into file operations, data processing, API calls, and SQL through a Python REST API.\n- **AutoParser / AI Agent Challenge (2025):** an AI workflow for generating, testing, and self-correcting parsers for unstructured bank statement PDFs with Pytest contract tests.\n- **Creative Coding / Fourier Python (2022):** a visual demonstration of Fourier series reconstructing drawings with rotating vectors (epicycles), using Python, JavaScript, HTML/CSS, and mathematics.\n\nYou can also explore these visually in the projects section of this website: #projects`
+    projects: `# A quick tour of my projects\n\n- **Smart MCQ Solver (2026):** NLP multiple-choice prediction with a 1D CNN, fine-tuned DeBERTa-v3, and TF-IDF + Logistic Regression. GroupKFold validation and probability blending reached 0.682 MAP@3 out-of-fold and 0.75 on the Kaggle leaderboard; experiments tracked with Weights & Biases and deployed on Hugging Face.\n- **Heavy Equipment Resale Price Prediction (2026):** an end-to-end ML pipeline on 138K+ auction records. Compared Ridge, Random Forest, and LightGBM with leakage-safe preprocessing and five-fold cross-validation; LightGBM reached 0.1978 validation RMSLE.\n- **Datanaut.ai (2025):** conversational dataset analytics with natural-language-to-SQL, insights, summaries, and charts, built with Django, Pandas, Supabase, PostgreSQL, and Groq.\n- **Genly.ai (2025):** a Django email automation app with Google OAuth, Gmail API integration, customizable tones, bulk sending, CSV personalization, and attachments.\n- **Retail Order Data Analysis (2023):** retail data cleaning, EDA, KPI and trend analysis, and dashboards using Python, Pandas, PostgreSQL, and Tableau.\n- **TDS LLM Automation Agent (2023):** an IIT Madras course project turning plain-English instructions into file operations, data processing, API calls, and SQL through a Python REST API.\n- **AutoParser / AI Agent Challenge (2025):** an AI workflow for generating, testing, and self-correcting parsers for unstructured bank statement PDFs with Pytest contract tests.\n- **Creative Coding / Fourier Python (2022):** a visual demonstration of Fourier series reconstructing drawings with rotating vectors (epicycles), using Python, JavaScript, HTML/CSS, and mathematics.\n\nYou can also explore these visually in the projects section of this website: #projects`,
+
+    experience: `# My experience\n\nI first worked at Entropik as an AI QA Intern, supporting Decode through benchmark scoring, AI Moderator evaluation, and LangChain workflows for creative research studies. I now work there as an Associate AI Engineer, where I have improved AI report generation and moderation workflows and built LangChain agents and copilots for research and metric queries.`
   };
 
   async function getAIResponse(messages) {
@@ -3558,8 +3560,13 @@ function initChatBot() {
     conversation.push({ role: "user", content: userMessage });
     chatInput.value = "";
 
-    // Get AI response
-    const aiReply = await getAIResponse(conversation);
+    // Answer broad career-history questions directly; use RAG for specific questions.
+    const normalizedQuestion = userMessage.toLowerCase();
+    const asksExperienceOverview = /\b(experience|career|work history)\b/.test(normalizedQuestion)
+      && !/\b(with|using|in)\b/.test(normalizedQuestion);
+    const aiReply = asksExperienceOverview
+      ? cannedResponses.experience
+      : await getAIResponse(conversation);
     
     if (aiReply) {
       conversation.push({ role: "assistant", content: aiReply });
@@ -3655,21 +3662,34 @@ function initContactForm() {
     try {
       const sheetUrl = form.getAttribute('data-sheet-url');
       const apiUrl = form.getAttribute('data-api-url') || '/api/contact';
-      const endpoint = sheetUrl || apiUrl;
-      const useNoCors = Boolean(sheetUrl);
+      const emailUrl = form.getAttribute('data-email-url');
+      const payload = JSON.stringify({ name, email, subject, message });
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        mode: useNoCors ? "no-cors" : "cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message })
-      });
-
-      if (!useNoCors && !res.ok) {
-        throw new Error(`Request failed: ${res.status}`);
+      if (sheetUrl) {
+        await fetch(sheetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: payload
+        });
       }
 
-      if (statusEl) statusEl.textContent = "Message sent! I'll get back to you soon.";
+      if (emailUrl || !sheetUrl) {
+        try {
+          const notificationResponse = await fetch(emailUrl || apiUrl, {
+            method: "POST",
+            mode: "cors",
+            headers: { "Content-Type": "application/json" },
+            body: payload
+          });
+          if (!notificationResponse.ok) throw new Error(`Notification request failed: ${notificationResponse.status}`);
+        } catch (notificationError) {
+          if (!sheetUrl) throw notificationError;
+          console.error("Email notification error:", notificationError);
+        }
+      }
+
+      if (statusEl) statusEl.textContent = "Your inquiry was recorded. Thank you! I'll get back to you soon.";
       form.reset();
     } catch (err) {
       console.error("Contact form error:", err);

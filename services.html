@@ -38,7 +38,7 @@
   <main>
     <section class="services-section" aria-labelledby="servicesTitle">
       <div class="services-shell">
-        <p class="services-kicker">Freelance services · Available for projects</p>
+        <p class="services-kicker">Available for projects</p>
         <h1 class="services-title" id="servicesTitle">Ideas into useful technology.</h1>
         <p class="services-intro">I help businesses turn complex problems into practical digital products, from intelligent AI features and data solutions to complete websites built end to end.</p>
 
@@ -63,6 +63,11 @@
             <h3>End-to-end websites</h3>
             <p>Plan and build complete websites for businesses, including responsive front ends, back-end functionality, integrations, and deployment.</p>
           </article>
+          <article class="service-card">
+            <span class="service-number">05 / DESIGN</span>
+            <h3>Custom design</h3>
+            <p>Design posters, characters, user interfaces, flyers, and custom visuals tailored to your idea, project, or brand.</p>
+          </article>
         </div>
 
         <div class="services-contact" id="start-project">
@@ -71,11 +76,36 @@
             <h2>Let’s build it.</h2>
             <p class="services-contact-copy">Tell me a little about the business, the problem you want to solve, and what a successful outcome looks like. I’ll get back to you to discuss next steps.</p>
           </div>
-          <form class="connect-form services-form" id="contactForm" data-sheet-url="https://script.google.com/macros/s/AKfycbzZ1w9QYz4t_byvdLCrQeGe7rbseOtfZnaKR6VA7lAr863DZpcjY118e6eEFLdORPmznw/exec">
+          <form class="connect-form services-form" id="contactForm" data-sheet-url="https://script.google.com/macros/s/AKfycbzZ1w9QYz4t_byvdLCrQeGe7rbseOtfZnaKR6VA7lAr863DZpcjY118e6eEFLdORPmznw/exec" data-email-url="/api/contact">
             <label class="connect-field"><span>Full name</span><input type="text" name="name" autocomplete="name" required /></label>
             <label class="connect-field"><span>Email address</span><input type="email" name="email" autocomplete="email" required /></label>
-            <label class="connect-field"><span>What do you need?</span><input type="text" name="subject" placeholder="AI, data science, machine learning, website..." required /></label>
-            <label class="connect-field"><span>Project details</span><textarea name="message" rows="4" placeholder="Goals, timeline, or anything else I should know" required></textarea></label>
+            <div class="connect-field service-picker-field">
+              <span id="serviceChoiceLabel">What do you need?</span>
+              <details class="service-picker" id="servicePicker">
+                <summary id="servicePickerSummary">Choose services</summary>
+                <div class="service-picker-options" role="group" aria-labelledby="serviceChoiceLabel">
+                  <label><input type="checkbox" name="serviceChoice" value="AI integration" /> AI integration</label>
+                  <label><input type="checkbox" name="serviceChoice" value="Data science" /> Data science</label>
+                  <label><input type="checkbox" name="serviceChoice" value="Machine learning" /> Machine learning</label>
+                  <label><input type="checkbox" name="serviceChoice" value="End-to-end website" /> End-to-end website</label>
+                  <label><input type="checkbox" name="serviceChoice" value="Custom design" /> Custom design</label>
+                  <label><input type="checkbox" name="serviceChoice" value="Other" /> Other</label>
+                  <div class="service-picker-actions">
+                    <span>Choose any that apply</span>
+                    <button type="button" class="service-picker-done" id="servicePickerDone" disabled>Done</button>
+                  </div>
+                </div>
+              </details>
+              <div class="service-selected-chips" id="serviceSelectedChips" aria-label="Selected services" aria-live="polite"></div>
+              <p class="service-picker-error" id="servicePickerError" aria-live="polite"></p>
+            </div>
+            <label class="connect-field" id="otherRequestField" hidden>
+              <span>What custom request do you have?</span>
+              <input type="text" id="otherRequestInput" name="otherRequest" placeholder="Describe the service you need" />
+            </label>
+            <input type="hidden" id="serviceSubject" name="subject" />
+            <label class="connect-field"><span>Project details</span><textarea id="projectDetails" name="projectDetails" rows="4" placeholder="Goals, timeline, or anything else I should know" required></textarea></label>
+            <input type="hidden" id="combinedMessage" name="message" />
             <button class="connect-submit" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
             <p id="contactStatus" class="contact-status" aria-live="polite"></p>
           </form>
@@ -101,5 +131,82 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script>window.assetsLoaded = { scripts: false }; window.preloadedAssets = {};</script>
   <script src="main.js?v=20261214-services"></script>
+  <script>
+    (() => {
+      const form = document.getElementById('contactForm');
+      const picker = document.getElementById('servicePicker');
+      const summary = document.getElementById('servicePickerSummary');
+      const doneButton = document.getElementById('servicePickerDone');
+      const chips = document.getElementById('serviceSelectedChips');
+      const error = document.getElementById('servicePickerError');
+      const choices = Array.from(document.querySelectorAll('input[name="serviceChoice"]'));
+      const otherChoice = choices.find((choice) => choice.value === 'Other');
+      const otherField = document.getElementById('otherRequestField');
+      const otherInput = document.getElementById('otherRequestInput');
+      const subject = document.getElementById('serviceSubject');
+      const projectDetails = document.getElementById('projectDetails');
+      const combinedMessage = document.getElementById('combinedMessage');
+
+      if (!form || !picker || !summary || !doneButton || !chips || !subject || !projectDetails || !combinedMessage) return;
+
+      const updateInquiryFields = () => {
+        const selected = choices.filter((choice) => choice.checked);
+        const otherSelected = Boolean(otherChoice && otherChoice.checked);
+        const customRequest = otherInput ? otherInput.value.trim() : '';
+
+        if (otherField) otherField.hidden = !otherSelected;
+        if (otherInput) otherInput.required = otherSelected;
+        if (error) error.textContent = '';
+
+        summary.textContent = selected.length ? 'Add or change services' : 'Choose services';
+        doneButton.disabled = selected.length === 0;
+        chips.replaceChildren();
+        selected.forEach((choice) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'service-chip';
+          chip.setAttribute('aria-label', `Remove ${choice.value}`);
+
+          const label = document.createElement('span');
+          label.textContent = choice.value;
+          const removeMark = document.createElement('span');
+          removeMark.setAttribute('aria-hidden', 'true');
+          removeMark.textContent = '×';
+          chip.append(label, removeMark);
+          chip.addEventListener('click', () => {
+            choice.checked = false;
+            updateInquiryFields();
+          });
+          chips.append(chip);
+        });
+
+        subject.value = selected
+          .map((choice) => choice.value === 'Other' && customRequest ? `Other: ${customRequest}` : choice.value)
+          .join(', ');
+
+        const messageParts = [projectDetails.value.trim()];
+        if (otherSelected && customRequest) messageParts.push(`Custom request: ${customRequest}`);
+        combinedMessage.value = messageParts.filter(Boolean).join('\n\n');
+      };
+
+      form.addEventListener('input', updateInquiryFields);
+      form.addEventListener('change', updateInquiryFields);
+      form.addEventListener('reset', () => window.setTimeout(updateInquiryFields, 0));
+      doneButton.addEventListener('click', () => {
+        picker.open = false;
+        summary.focus();
+      });
+      form.addEventListener('submit', (event) => {
+        updateInquiryFields();
+        if (!choices.some((choice) => choice.checked)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          picker.open = true;
+          if (error) error.textContent = 'Choose at least one service to continue.';
+          summary.focus();
+        }
+      }, true);
+    })();
+  </script>
 </body>
 </html>
